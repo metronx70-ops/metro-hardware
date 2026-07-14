@@ -47,6 +47,15 @@ const authLimiter = rateLimit({
 app.use('/api/auth/login', authLimiter);
 
 // Product images are hosted on Cloudinary, so no static file serving is needed.
+// Health check
+app.get('/', (req, res) => {
+  res.status(200).json({
+    success: true,
+    message: 'Metro Hardware Backend is running 🚀',
+    environment: config.nodeEnv,
+    timestamp: new Date().toISOString(),
+  });
+});
 
 app.use('/api', routes);
 
