@@ -67,7 +67,10 @@ async function approveUser(id) {
     user.active = true;
     await user.save();
     // Best-effort; never blocks or fails the approval.
-    emailService.sendApprovalEmail(user);
+    if (user.email) {
+      emailService.sendApprovalEmail(user);
+    }
+
   }
   return adminUser(user);
 }
